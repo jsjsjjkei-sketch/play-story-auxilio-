@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Play Story Auxílio</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#000814,#001d3d);
+    color:white;
+}
+#login, #panel{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+#login{display:flex;}
+.box{
+    background:#0a1a2f;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px #00b4ff;
+    width:300px;
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:none;
+}
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#00b4ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+h2{color:#00b4ff;}
+.panel{
+    width:90%;
+    max-width:400px;
+}
+.func{
+    background:#081829;
+    padding:15px;
+    margin-top:10px;
+    border-radius:12px;
+}
+input[type=range]{width:100%;}
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+footer{
+    margin-top:20px;
+    font-size:12px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+  <div class="box">
+    <h2>Play Story Auxílio</h2>
+    <input type="password" id="senha" placeholder="Digite a senha">
+    <button onclick="entrar()">Acessar</button>
+    <p id="erro" style="color:red;"></p>
+  </div>
+</div>
+
+<div id="panel">
+  <div class="box panel">
+    <h2>Painel Futurístico</h2>
+
+    <div class="func">
+      Aimbot (Visual)
+      <input type="range" min="0" max="100">
+    </div>
+
+    <div class="func">
+      ESP (Visual)
+      <input type="range" min="0" max="100">
+    </div>
+
+    <div class="func">
+      No Recoil (Visual)
+      <input type="range" min="0" max="100">
+    </div>
+
+    <div class="func toggle">
+      Aim Lock
+      <input type="checkbox">
+    </div>
+
+    <div class="func toggle">
+      Aim FOV
+      <input type="checkbox">
+    </div>
+
+    <div class="func toggle">
+      Função Extra
+      <input type="checkbox">
+    </div>
+
+    <footer>
+      Produção: Play Story Auxílio<br>
+      Demo visual • Sem funções reais
+    </footer>
+  </div>
+</div>
+
+<script>
+function entrar(){
+  let s = document.getElementById("senha").value;
+  if(s === "Juan"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("panel").style.display="flex";
+  }else{
+    document.getElementById("erro").innerText="Senha incorreta!";
+  }
+}
+</script>
+
+</body>
+</html>
